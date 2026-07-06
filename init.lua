@@ -13,6 +13,12 @@ vim.opt.rtp:prepend(lazypath)
 
 local lazy_config = require "configs.lazy"
 
+if not vim.uv.fs_stat(vim.g.base46_cache .. "defaults") then
+  vim.opt.rtp:prepend(vim.fn.stdpath "data" .. "/lazy/ui")
+  vim.opt.rtp:prepend(vim.fn.stdpath "data" .. "/lazy/base46")
+  require("base46").compile()
+end
+
 -- load plugins
 require("lazy").setup({
   {
