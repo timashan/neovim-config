@@ -13,6 +13,36 @@ return {
     end,
   },
 
+  {
+    "petertriho/nvim-scrollbar",
+    event = { "BufReadPost", "BufNewFile" },
+    dependencies = {
+      "lewis6991/gitsigns.nvim",
+    },
+    config = function()
+      require("scrollbar").setup {
+        show = true,
+        show_in_active_only = false,
+        set_highlights = true,
+        handlers = {
+          cursor = true,
+          diagnostic = true,
+          gitsigns = true,
+          handle = true,
+          search = false,
+        },
+        marks = {
+          Cursor = { text = " " },
+          GitAdd = { text = "|" },
+          GitChange = { text = "|" },
+          GitDelete = { text = "_" },
+        },
+      }
+
+      require("scrollbar.handlers.gitsigns").setup()
+    end,
+  },
+
   -- test new blink
   -- { import = "nvchad.blink.lazyspec" },
 
